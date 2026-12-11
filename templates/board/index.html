@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock title %}
+
+{% block content %}
+    <div class="page-text">
+        <h1>Добро пожаловать!</h1>
+        <p>Читайте новости, находите интересные объявления и делитесь своими.</p>
+        <p><a class="action-link" href="{% url 'board_bullet' %}">Смотреть объявления</a></p>
+    </div>
+{% endblock content %}

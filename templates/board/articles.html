@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">Публикации</p><h1>Статьи</h1><p class="subtitle">Идеи, заметки и истории.</p></div>
+    <a class="action-link" href="{% url 'article_create' %}">Написать статью</a>
+</div>
+<section aria-label="Список статей">
+{% for post in posts %}
+    <article class="article">
+        <p class="post-meta">{{ post.author }} <span aria-hidden="true">·</span> <time datetime="{{ post.create_time|date:'c' }}">{{ post.create_time|date:'d.m.Y' }}</time></p>
+        <h2>{{ post.title }}</h2>
+        <div class="article-content">{{ post.content|linebreaks }}</div>
+        {% if user.id == post.author.user_id %}<a class="edit-link" href="{% url 'article_edit' post.pk %}">Редактировать</a>{% endif %}
+    </article>
+{% empty %}
+    <div class="empty-state"><h2>Здесь появятся ваши статьи</h2><p>Начните с первой идеи — нажмите «Написать статью».</p></div>
+{% endfor %}
+</section>
+{% endblock %}
