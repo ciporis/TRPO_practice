@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Публикация{% endblock %}
+{% block content %}
+<h1>{% if editing %}Редактирование{% else %}Новая публикация{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

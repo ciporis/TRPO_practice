@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Статьи{% endblock %} · Публикации</title>
+    <link rel="stylesheet" href="{% static 'css/board.css' %}">
+</head>
+<body>
+<div class="container">
+    <header class="site-header">
+        <a class="site-name" href="{% url 'article_list' %}">Публикации<span>.</span></a>
+        <nav class="account-bar" aria-label="Аккаунт">
+        {% if user.is_authenticated %}
+            <span>{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button" type="submit">Выйти</button></form>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+        {% endif %}
+        </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>Место для ваших мыслей.</footer>
+</div>
+</body>
+</html>

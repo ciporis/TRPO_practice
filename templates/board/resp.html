@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Отклики{% endblock title %}
+
+{% block content %}
+    <h1>Отклики</h1>
+    {% for response in responses %}
+    <div class="page-text">
+        <h2>{{ response.post.title }}</h2>
+        <p>{{ response.user }} · {{ response.create_time|date:'d.m.Y H:i' }}</p>
+        {{ response.content|linebreaks }}
+    </div>
+    {% empty %}
+    <p class="page-text">Откликов пока нет. Их можно добавить через админку.</p>
+    {% endfor %}
+{% endblock content %}
